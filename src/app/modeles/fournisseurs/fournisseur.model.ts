@@ -1,0 +1,10 @@
+export class FournisseurModel {
+  public nom?: string;
+  public adresse?: string;
+  public telephone?: string;
+  public email?: string;
+
+  public constructor() {
+
+  }
+}

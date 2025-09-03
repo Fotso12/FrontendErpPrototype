@@ -1,0 +1,377 @@
+<app-nav></app-nav>
+<div class="container-fluid">
+
+  <div class="content-wrapper">
+    <!-- En-tête avec titre et bouton d'ajout -->
+    <div class="header-section">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h1 class="page-title">
+            <i class="fas fa-building"></i>
+            Gestion des Entreprises
+          </h1>
+          <p class="page-subtitle">Gérez vos entreprises</p>
+        </div>
+        <div class="col-md-6 text-end">
+          <button class="btn btn-primary" (click)="open()">
+            <i class="fas fa-plus"></i>
+            Nouvelle Entreprise
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section de filtres -->
+    <!-- <div class="filters-section">
+      <div class="card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="searchInput">Recherche</label>
+                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher une entreprise..."
+                  [(ngModel)]="filters.search" (ngModelChange)="applyFilters()">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="statusFilter">Statut</label>
+                <select id="statusFilter" class="form-select" [(ngModel)]="filters.status"
+                  (ngModelChange)="applyFilters()">
+                  <option *ngFor="let option of statusOptions" [value]="option.value">
+                    {{ option.label }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="filters-section">
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label for="search">🔍 Recherche</label>
+          <!-- <input type="text" id="search" [(ngModel)]="filters.search" (input)="applyFilters()"
+          placeholder="Nom, prénom ou email..." class="filter-input"> -->
+        </div>
+
+        <div class="filter-group">
+          <label for="role">🔐 Rôle</label>
+          <!-- <select id="role" [(ngModel)]="filters.role" (change)="applyFilters()" class="filter-select">
+          <option *ngFor="let option of roleOptions" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select> -->
+        </div>
+
+        <div class="filter-group">
+          <label for="status">📊 Statut</label>
+          <!-- <select id="status" [(ngModel)]="filters.status" (change)="applyFilters()" class="filter-select">
+          <option *ngFor="let option of statusOptions" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select> -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Section de tableau -->
+    <div class="table-section">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Liste des entreprises</h5>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Nom</th>
+                  <th>Adresse</th>
+                  <th>Téléphone</th>
+                  <th>Email</th>
+                  <th>Secteur d'activité</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let entreprise of filteredEntreprises">
+                  <td>
+                    <div class="company-name">
+                      <i class="fas fa-building"></i>
+                      {{ entreprise.nom }}
+                    </div>
+                  </td>
+                  <td>{{ entreprise.adresse }}</td>
+                  <td>{{ entreprise.telephone }}</td>
+                  <td>{{ entreprise.email }}</td>
+                  <td>{{ entreprise.secteur_activite }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="getEntrepriseStatus(entreprise).class">
+                      {{ getEntrepriseStatus(entreprise).text }}
+                    </span>
+                  </td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn btn-sm btn-outline-warning" (click)="openEditModal(entreprise)"
+                        title="Modifier">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                      <button class="btn btn-sm btn-outline-danger" (click)="openDeleteModal(entreprise)"
+                        title="Supprimer">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="filteredEntreprises.length === 0">
+                  <td colspan="7" class="text-center">
+                    <div class="empty-state">
+                      <i class="fas fa-building"></i>
+                      <p>Aucune entreprise trouvée</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal d'ajout -->
+<div class="modal fade" id="entrepriseModal" tabindex="-1" aria-labelledby="entrepriseModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="entrepriseModalLabel">
+          <!-- <i class="fas fa-plus"></i> -->
+          Ajouter une nouvelle entreprise
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="ajoutForm">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="nom">Nom de l'entreprise *</label>
+                <input type="text" id="nom" class="form-control" formControlName="nom"
+                  placeholder="Entrez le nom de l'entreprise">
+                <div class="error-message" *ngIf="ajoutForm.get('nom')?.invalid && ajoutForm.get('nom')?.touched">
+                  Le nom est requis
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" class="form-control" formControlName="email"
+                  placeholder="email@entreprise.com">
+                <div class="error-message" *ngIf="ajoutForm.get('email')?.invalid && ajoutForm.get('email')?.touched">
+                  Email invalide
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="telephone">Téléphone *</label>
+                <input type="tel" id="telephone" class="form-control" formControlName="telephone"
+                  placeholder="+33 6 12 34 56 78">
+                <div class="error-message"
+                  *ngIf="ajoutForm.get('telephone')?.invalid && ajoutForm.get('telephone')?.touched">
+                  Le téléphone est requis
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="secteur">Secteur *</label>
+                <input type="text" id="secteur" class="form-control" formControlName="secteur"
+                  placeholder="123 456 789 00010">
+                <div class="error-message"
+                  *ngIf="ajoutForm.get('secteur')?.invalid && ajoutForm.get('secteur')?.touched">
+                  Le secteur est requis
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- <div class="col-md-6">
+              <div class="form-group">
+                <label for="tva">TVA *</label>
+                <input type="text" id="tva" class="form-control" formControlName="tva" placeholder="FR12345678901">
+                <div class="error-message" *ngIf="ajoutForm.get('tva')?.invalid && ajoutForm.get('tva')?.touched">
+                  Le numéro de TVA est requis
+                </div>
+              </div>
+            </div> -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="actif">Statut</label>
+                <select id="actif" class="form-select" formControlName="actif">
+                  <option [value]="true">Actif</option>
+                  <option [value]="false">Inactif</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="adresse">Adresse *</label>
+            <textarea id="adresse" class="form-control" formControlName="adresse" rows="3"
+              placeholder="Entrez l'adresse complète de l'entreprise"></textarea>
+            <div class="error-message" *ngIf="ajoutForm.get('adresse')?.invalid && ajoutForm.get('adresse')?.touched">
+              L'adresse est requise
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-primary" [disabled]="ajoutForm.invalid || saving" (click)="ajouter()">
+          <span *ngIf="!saving">Enregistrer</span>
+          <span *ngIf="saving">
+            <i class="fas fa-spinner fa-spin"></i>
+            Enregistrement...
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de modification -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-hea bg-warning">
+        <h5 class="modal-title" id="editModalLabel">
+          <i class="fas fa-edit"></i>
+          Modifier l'entreprise
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="editForm">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="editNom">Nom de l'entreprise *</label>
+                <input type="text" id="editNom" class="form-control" formControlName="nom">
+                <div class="error-message" *ngIf="editForm.get('nom')?.invalid && editForm.get('nom')?.touched">
+                  Le nom est requis
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="editEmail">Email *</label>
+                <input type="email" id="editEmail" class="form-control" formControlName="email">
+                <div class="error-message" *ngIf="editForm.get('email')?.invalid && editForm.get('email')?.touched">
+                  Email invalide
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="editTelephone">Téléphone *</label>
+                <input type="tel" id="editTelephone" class="form-control" formControlName="telephone">
+                <div class="error-message"
+                  *ngIf="editForm.get('telephone')?.invalid && editForm.get('telephone')?.touched">
+                  Le téléphone est requis
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="editSecteur">Secteur *</label>
+                <input type="text" id="editSecteur" class="form-control" formControlName="secteur">
+                <div class="error-message" *ngIf="editForm.get('secteur')?.invalid && editForm.get('secteur')?.touched">
+                  Le secteur est requis
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- <div class="col-md-6">
+              <div class="form-group">
+                <label for="editTva">TVA *</label>
+                <input type="text" id="editTva" class="form-control" formControlName="tva">
+                <div class="error-message" *ngIf="editForm.get('tva')?.invalid && editForm.get('tva')?.touched">
+                  Le numéro de TVA est requis
+                </div>
+              </div>
+            </div> -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="editActif">Statut</label>
+                <select id="editActif" class="form-select" formControlName="actif">
+                  <option [value]="true">Actif</option>
+                  <option [value]="false">Inactif</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="editAdresse">Adresse *</label>
+            <textarea id="editAdresse" class="form-control" formControlName="adresse" rows="3"></textarea>
+            <div class="error-message" *ngIf="editForm.get('adresse')?.invalid && editForm.get('adresse')?.touched">
+              L'adresse est requise
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-warning" [disabled]="editForm.invalid || saving" (click)="modifier()">
+          <span *ngIf="!saving">Mettre à jour</span>
+          <span *ngIf="saving">
+            <i class="fas fa-spinner fa-spin"></i>
+            Mise à jour...
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de suppression -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteModalLabel">
+          <i class="fas fa-exclamation-triangle text-danger"></i>
+          Confirmer la suppression
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Êtes-vous sûr de vouloir supprimer l'entreprise <strong>{{ selectedEntreprise?.nom }}</strong> ?</p>
+        <p class="text-danger"><small>Cette action est irréversible.</small></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-danger" (click)="supprimer()">
+          <i class="fas fa-trash"></i>
+          Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+<div class="sidebar">
+  <ul class="nav-list">
+    <li>
+      <a href="/home" class="nav-link">
+        <i class="fas fa-home"></i>
+        <span class="link-name">Accueil</span>
+      </a>
+      <span class="tooltip">Accueil</span>
+    </li>
+    <li>
+      <a routerLink="/utilisateurs" class="nav-link">
+        <i class="fas fa-users"></i>
+        <span class="link-name">Utilisateurs</span>
+      </a>
+      <span class="tooltip">Utilisateurs</span>
+    </li>
+    <li>
+      <a href="/entreprises" class="nav-link">
+        <i class="fas fa-building"></i>
+        <span class="link-name">Entreprise</span>
+      </a>
+      <span class="tooltip">Entreprise</span>
+    </li>
+    <li>
+      <a href="/filiales" class="nav-link">
+        <i class="fas fa-project-diagram"></i>
+        <span class="link-name">Filiale</span>
+      </a>
+      <span class="tooltip">Filiale</span>
+    </li>
+    <li>
+      <a href="#" class="nav-link">
+        <i class="fas fa-handshake"></i>
+        <span class="link-name">Fournisseur</span>
+      </a>
+      <span class="tooltip">Fournisseur</span>
+    </li>
+    <li>
+      <a href="#" class="nav-link">
+        <i class="fas fa-tools"></i>
+        <span class="link-name">Équipement</span>
+      </a>
+      <span class="tooltip">Équipement</span>
+    </li>
+    <li>
+      <a href="#" class="nav-link">
+        <i class="fas fa-rocket"></i>
+        <span class="link-name">Mission</span>
+      </a>
+      <span class="tooltip">Mission</span>
+    </li>
+  </ul>
+</div>
+
+<div class="page-header">
+  <div class="header-content">
+    <div class="logo">
+      <span class="logo-icon">🏢</span>
+      <h1>ERP Systeme</h1>
+    </div>
+    <h3><i class="fas fa-tachometer-alt"></i> Tableau de bord Administrateur</h3>
+  </div>
+
+  <button class="btn-primary" (click)="showLogoutConfirmation()">
+    <span><i class="fas fa-sign-out-alt"></i></span>
+    Déconnexion
+  </button>
+
+  <app-confirmation-modal [isOpen]="showLogoutConfirmModal" title="Confirmer la déconnexion"
+    message="Voulez-vous vraiment vous déconnecter ?" (confirm)="confirmLogout()" (cancel)="cancelLogout()">
+  </app-confirmation-modal>
+</div>

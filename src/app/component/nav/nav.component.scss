@@ -1,0 +1,154 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 78px;
+  background: #11101d;
+  padding: 6px 14px;
+  transition: all 0.5s ease;
+  z-index: 99;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    position: relative;
+    height: 50px;
+    margin: 0 5px;
+    line-height: 50px;
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      height: 100%;
+      width: 100%;
+      border-radius: 12px;
+      transition: all 0.4s ease;
+
+      i {
+        min-width: 50px;
+        text-align: center;
+        height: 50px;
+        line-height: 50px;
+        color: #fff;
+        font-size: 20px;
+        transition: all 0.4s ease;
+      }
+
+      .link-name {
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.5s ease;
+      }
+    }
+
+    &:hover .nav-link {
+      background: #fff;
+      color: #11101d;
+
+      i {
+        color: #11101d;
+      }
+    }
+
+    .tooltip {
+      position: absolute;
+      left: 122px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 6px;
+      height: 35px;
+      width: 122px;
+      background: #fff;
+      line-height: 35px;
+      text-align: center;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+      transition: 0s;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:hover .tooltip {
+      transition: all 0.5s ease;
+      opacity: 1;
+      top: 50%;
+    }
+  }
+}
+
+.header-content {
+  margin-left: 200px;
+  margin-top: 20px;
+
+}
+
+.t {
+  margin: 100px 0 0 500px;
+}
+
+/* En-tête de la page */
+.page-header {
+  background: var(--bg-primary);
+  border-radius: 12px;
+  padding: 24px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-header .header-content h1 {
+  margin: 0 0 8px 0;
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+
+.page-header .header-content h1 i {
+  margin-right: 12px;
+  color: var(--info-color);
+  /* Icon color for dashboard title */
+}
+
+.page-header .header-content p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.page-header .header-content p strong {
+  color: var(--text-primary);
+}
+
+.page-header .btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-color);
+  /* Using the primary color for the button */
+  color: rgb(0, 0, 0);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.page-header .btn-primary:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+  float: end;
+}

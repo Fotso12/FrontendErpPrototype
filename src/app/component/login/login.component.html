@@ -1,0 +1,85 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo">
+        <!-- <span class="logo-icon">🏢</span> -->
+        <img src="1631351247622.jpeg" alt="">
+        <h1>ERP System</h1>
+      </div>
+      <p class="subtitle">Connexion à votre espace de gestion</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="email" class="email">📧 Email</label>
+        <input type="email" id="email" name="email" [(ngModel)]="loginData.email" (input)="onFieldChange()"
+          placeholder="votre@email.com" class="form-input" [class.error]="hasError('email')" [disabled]="loading" />
+        <span *ngIf="hasError('email')" class="error-message">
+          {{ getErrorMessage('email') }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="mot_de_passe">🔒 Mot de passe</label>
+        <div class="password-input">
+          <input [type]="showPassword ? 'text' : 'password'" id="password" name="mot_de_passe"
+            [(ngModel)]="loginData.mot_de_passe" (input)="onFieldChange()" placeholder="Votre mot de passe"
+            class="form-input" [class.error]="hasError('mot_de_passe')" [disabled]="loading" />
+          <button type="button" class="password-toggle" (click)="togglePasswordVisibility()" [disabled]="loading">
+            <span *ngIf="showPassword">🙈</span>
+            <span *ngIf="!showPassword">👁️</span>
+          </button>
+        </div>
+        <span *ngIf="hasError('mot_de_passe')" class="error-message">
+          {{ getErrorMessage('mot_de_passe') }}
+        </span>
+      </div>
+
+      <button type="submit" class="login-btn" [disabled]="loading">
+        <span *ngIf="loading" class="loading-spinner"></span>
+        <span *ngIf="!loading">🚀</span>
+        {{ loading ? 'Connexion en cours...' : 'Se connecter' }}
+      </button>
+    </form>
+
+    <!-- <app-confirmation-modal [isOpen]="showLoginConfirmModal" title="Confirmer la connexion"
+      message="Voulez-vous vraiment vous connecter ?" (confirm)="confirmLogin()" (cancel)="cancelLogin()">
+    </app-confirmation-modal> -->
+
+    <app-confirmation-modal [isOpen]="showLogoutConfirmModal" title="Confirmer la déconnexion"
+      message="Voulez-vous vraiment vous déconnecter ?" (confirm)="confirmLogout()" (cancel)="cancelLogout()">
+    </app-confirmation-modal>
+
+    <!-- <div class="login-footer">
+      <p class="help-text">
+        💡 <strong>Compte administrateur par défaut :</strong><br />
+        Email: <code>admin&#64;example.com</code><br />
+        Mot de passe: <code>password</code>
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <span class="feature-icon">👑</span>
+          <span>Accès administrateur complet</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🔐</span>
+          <span>Gestion des permissions</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">📊</span>
+          <span>Tableau de bord avancé</span>
+        </div>
+      </div>
+    </div> -->
+  </div>
+</div>
+
+<app-notification-modal [isOpen]="showNotificationModal" [type]="notificationData.type" [title]="notificationData.title"
+  [message]="notificationData.message" (close)="onNotificationClose()">
+</app-notification-modal>
+
+<app-confirmation-modal [isOpen]="showClearDataModal" title="Données corrompues détectées"
+  message="Des données corrompues ont été détectées dans votre navigateur. Voulez-vous les supprimer pour continuer ?"
+  confirmText="Nettoyer les données" cancelText="Annuler" (confirm)="clearCorruptedData()" (cancel)="cancelClearData()">
+</app-confirmation-modal>

@@ -1,0 +1,292 @@
+<app-nav> </app-nav>
+
+<div class="container-fluid">
+  <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form action="traitement.php" method="post" [formGroup]="ajoutForm">
+          <div class="modal-header bg-success">
+            <h5 class="modal-title text-white">Ajouter un Utilisateur</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3 row">
+              <label for="nom" class="col-sm-3 col-form-label">Nom</label>
+              <div class="col-sm-9">
+                <input type="text" class="form-control" id="nom" formControlName="nom" placeholder="Ex: Leaticia" />
+              </div>
+            </div>
+            <div class="mb-3 row">
+              <label for="prenoms" class="col-sm-3 col-form-label">Prénom</label>
+              <div class="col-sm-9">
+                <input type="text" class="form-control" id="prenom" name="prenoms" formControlName="prenom"
+                  placeholder="Ex: Leaticia" />
+              </div>
+            </div>
+            <div class="mb-3 row">
+              <label for="emails" class="col-sm-3 col-form-label">Email</label>
+              <div class="col-sm-9">
+                <input type="text" class="form-control" id="email" name="emails" formControlName="email"
+                  placeholder="Ex: exemple@gmail.com" />
+              </div>
+            </div>
+            <div class="mb-3 row">
+              <label for="mot_de_passe" class="col-sm-3 col-form-label">Mot de passe</label>
+              <div class="col-sm-9">
+                <input type="password" class="form-control" id="mot_de_passe" name="mot_de_passe" formControlName="mot_de_passe"
+                  placeholder="Ex: ********" />
+              </div>
+            </div>
+            <div class="mb-3 row">
+              <label for="role_ids" class="col-sm-3 col-form-label">Role</label>
+              <div class="col-sm-9" required>
+
+                <select id="role_id" name="role_ids" formControlName="role_id" class="form-select" required>
+                  <option value="" disabled>Sélectionner un rôle</option>
+                  <option *ngFor="let r of roles" [value]="r.id">
+                    {{ r.nom }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3 row">
+              <label for="actif" class="col-sm-3 col-form-label">Status</label>
+              <div class="col-sm-9" required>
+                <select formControlName="actif" id="status" class="form-select">
+                  <option [value]="true">Actif</option>
+                  <option [value]="false">Inactif</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+              Fermer
+            </button>
+            <input type="submit" class="btn btn-success" value="Ajouter" (click)="ajouter()" />
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form [formGroup]="editForm">
+          <div class="modal-header bg-warning">
+            <h5 class="modal-title text-white"><i class="fas fa-edit"></i>Modifier un utilisateur</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3 row">
+              <label for="nom" class="col-sm-3 col-form-label">Nom</label>
+              <div class="col-sm-9">
+                <input type="text" class="form-control" formControlName="nom" placeholder="Ex: Leaticia" />
+              </div>
+            </div>
+            <div class="mb-3 row">
+              <label for="prenom" class="col-sm-3 col-form-label">Prénom</label>
+              <div class="col-sm-9">
+                <input type="text" class="form-control" formControlName="prenom" placeholder="Ex: Leaticia" />
+              </div>
+            </div>
+            <div class="mb-3 row">
+              <label for="email" class="col-sm-3 col-form-label">Email</label>
+              <div class="col-sm-9">
+                <input type="text" class="form-control" formControlName="email" placeholder="Ex: exemple@gmail.com" />
+              </div>
+            </div>
+            <div class="mb-3 row">
+              <label for="mot_de_passe" class="col-sm-3 col-form-label">Mot de passe</label>
+              <div class="col-sm-9">
+                <input type="password" class="form-control" formControlName="mot_de_passe " placeholder="Ex: ********" />
+              </div>
+            </div>
+            <div class="mb-3 row">
+              <label for="role" class="col-sm-3 col-form-label">Role</label>
+              <div class="col-sm-9" required>
+                <select formControlName="role_id" class="form-select">
+                  <option value="" disabled>Sélectionner un rôle</option>
+                  <option *ngFor="let r of roles" [value]="r.id">
+                    {{ r.nom }}
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3 row">
+              <label for="status" class="col-sm-3 col-form-label">Status</label>
+              <div class="col-sm-9" required>
+                <select formControlName="actif" class="form-select">
+                  <option [value]="true">Actif</option>
+                  <option [value]="false">Inactif</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+              Fermer
+            </button>
+            <button type="button" class="btn btn-warning" (click)="modifier()">
+              Modifier
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title">Suppression</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Êtes-vous sûr de vouloir supprimer l'auteur
+            <strong>{{ selectedUser?.nom }}</strong> ?
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Annuler
+          </button>
+          <button type="button" class="btn btn-danger" (click)="supprimer()">
+            Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <!-- En-tête avec titre et bouton d'ajout -->
+    <div class="header-section">
+      <div class="col-md-6">
+        <h1 class="page-title">
+          <i class="fas fa-users"></i>
+          Gestion des Utilisateurs
+        </h1>
+        <p class="page-subtitle">Gérez vos utilisateurs</p>
+      </div>
+      <div class="col-md-6 text-end">
+        <button class="btn btn-success" (click)="open()">
+          <i class="fas fa-plus"></i>
+          Nouvel Utilisateur
+        </button>
+      </div>
+    </div>
+
+    <!-- Section de filtres -->
+    <div class="filters-section">
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label for="search">🔍 Recherche</label>
+          <!-- <input type="text" id="search" [(ngModel)]="filters.search" (input)="applyFilters()"
+          placeholder="Nom, prénom ou email..." class="filter-input"> -->
+        </div>
+
+        <div class="filter-group">
+          <label for="role">🔐 Rôle</label>
+          <!-- <select id="role" [(ngModel)]="filters.role" (change)="applyFilters()" class="filter-select">
+          <option *ngFor="let option of roleOptions" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select> -->
+        </div>
+
+        <div class="filter-group">
+          <label for="status">📊 Statut</label>
+          <!-- <select id="status" [(ngModel)]="filters.status" (change)="applyFilters()" class="filter-select">
+          <option *ngFor="let option of statusOptions" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select> -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Section de tableau -->
+    <hr>
+
+    <h3 class="titre">Liste des utilisateurs <i class="fas fa-users"></i></h3>
+    <hr>
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>Statut</th>
+          <th>Rôle</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- <tr *ngIf="loading">
+          <td colspan="7" class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Chargement...</span>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="!loading && users.length === 0">
+          <td colspan="7" class="text-center py-4 text-muted">
+            Aucune utilisateur trouvé
+          </td>
+        </tr> -->
+        <tr *ngFor="let u of users">
+
+          <td>
+            <div class="user-name">
+              <i class="fas fa-user"></i>
+              {{ u.nom }}
+            </div>
+          </td>
+          <td>
+            <div class="user-name">
+              {{ u.prenom }}
+            </div>
+          </td>
+
+          <td>
+            <div class="user-name">
+              {{ u.email }}
+            </div>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="getUserStatus(u).class">
+              {{ getUserStatus(u).text }}
+            </span>
+          </td>
+          <td>
+            <span class="role-badge" [ngClass]="getRoleDisplay(u).className">
+              {{ getRoleDisplay(u).name }}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn btn-sm btn-outline-warning" (click)="openEditModal(u)" title="Modifier">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger" (click)="openDeleteModal(u)" title="Supprimer">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <!-- <tr *ngIf="filteredUsers.length === 0">
+                  <td colspan="6" class="text-center">
+                    <div class="empty-state">
+                      <i class="fas fa-users"></i>
+                      <p>Aucun utilisateur trouvé</p>
+                    </div>
+                  </td>
+                </tr> -->
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<div class="modal-backdrop" *ngIf="isOpen">
+  <div class="modal">
+    <h3>{{ title }}</h3>
+    <p>{{ message }}</p>
+    <div class="modal-actions">
+      <button (click)="onCancel()" class="btn-cancel">Annuler</button>
+      <button (click)="onConfirm()" class="btn-confirm">Confirmer</button>
+    </div>
+  </div>
+</div>

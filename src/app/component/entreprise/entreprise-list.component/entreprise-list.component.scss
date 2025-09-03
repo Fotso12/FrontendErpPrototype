@@ -1,0 +1,401 @@
+// Variables de couleurs
+$primary-color: #007bff;
+$secondary-color: #6c757d;
+$success-color: #28a745;
+$danger-color: #dc3545;
+$warning-color: #ffc107;
+$info-color: #17a2b8;
+$light-color: #f8f9fa;
+$dark-color: #343a40;
+
+// Variables de spacing
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin card-shadow {
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+// Styles principaux
+.container-fluid {
+  padding: 0;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+
+}
+
+.content-wrapper {
+  padding: $spacing-lg;
+  // max-width: 1400px;
+  // margin: 0 auto;
+  margin: 0 20px 0 100px;
+}
+
+// Section d'en-tête
+.header-section {
+  margin-bottom: $spacing-xl;
+
+  .page-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: $dark-color;
+    margin-bottom: $spacing-xs;
+
+    i {
+      margin-right: $spacing-sm;
+      color: $primary-color;
+    }
+  }
+
+  .page-subtitle {
+    color: $secondary-color;
+    font-size: 1.1rem;
+    margin-bottom: 0;
+    color: #007bff;
+  }
+}
+
+// Section de filtres
+.filters-section {
+  margin-bottom: $spacing-lg;
+
+  .card {
+    @include card-shadow;
+    border-radius: 0.5rem;
+
+    .card-body {
+      padding: $spacing-lg;
+    }
+
+    .form-group {
+      margin-bottom: 0;
+
+      label {
+        font-weight: 600;
+        color: $dark-color;
+        margin-bottom: $spacing-sm;
+      }
+
+      .form-control,
+      .form-select {
+        border-radius: 0.375rem;
+        border: 1px solid #ced4da;
+
+        &:focus {
+          border-color: $primary-color;
+          box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+      }
+    }
+  }
+}
+
+// Section de tableau
+.table-section {
+  .card {
+    @include card-shadow;
+    border-radius: 0.5rem;
+    overflow: hidden;
+
+    .card-header {
+      background-color: #fff;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+      padding: $spacing-lg;
+
+      .card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: $dark-color;
+      }
+    }
+
+    .card-body {
+      padding: 0;
+    }
+  }
+}
+
+.table {
+  margin-bottom: 0;
+
+  thead {
+    background-color: $light-color;
+
+    th {
+      font-weight: 600;
+      color: $dark-color;
+      border-bottom: 2px solid #dee2e6;
+      padding: $spacing-md;
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    tr {
+      transition: background-color 0.15s ease-in-out;
+
+      &:hover {
+        background-color: rgba(0, 123, 255, 0.05);
+      }
+
+      td {
+        padding: $spacing-md;
+        vertical-align: middle;
+
+        .company-name {
+          @include flex-center;
+          font-weight: 600;
+          color: $dark-color;
+
+          i {
+            margin-right: $spacing-sm;
+            color: $primary-color;
+          }
+        }
+
+        .badge {
+          font-size: 0.875rem;
+          padding: $spacing-sm $spacing-md;
+          border-radius: 0.375rem;
+
+          &.status-active {
+            background-color: $success-color;
+            color: white;
+          }
+
+          &.status-inactive {
+            background-color: $secondary-color;
+            color: white;
+          }
+        }
+
+        .action-buttons {
+          @include flex-center;
+          gap: $spacing-sm;
+
+          .btn {
+            padding: $spacing-sm;
+            font-size: 0.875rem;
+            border-radius: 0.25rem;
+
+            &.btn-warning {
+              color: white;
+
+              &:hover {
+                background-color: darken($warning-color, 10%);
+              }
+            }
+
+            &.btn-danger {
+              &:hover {
+                background-color: darken($danger-color, 10%);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.empty-state {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-xl * 2;
+  color: $secondary-color;
+
+  i {
+    font-size: 3rem;
+    margin-bottom: $spacing-md;
+    opacity: 0.5;
+  }
+
+  p {
+    font-size: 1.1rem;
+    margin-bottom: 0;
+  }
+}
+
+// Styles des modals
+.modal {
+  .modal-dialog {
+    margin-top: 5vh;
+
+    &.modal-lg {
+      max-width: 800px;
+    }
+  }
+
+  .modal-content {
+    border-radius: 0.5rem;
+    border: none;
+    @include card-shadow;
+  }
+
+  .modal-header {
+    background-color: rgb(77, 77, 241);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+    padding: $spacing-lg;
+
+    .modal-title {
+      font-weight: 600;
+      color: rgb(253, 253, 253);
+
+      i {
+        margin-right: $spacing-sm;
+      }
+    }
+  }
+
+  .modal-body {
+    padding: $spacing-lg;
+
+    .form-group {
+      margin-bottom: $spacing-md;
+
+      label {
+        font-weight: 600;
+        color: $dark-color;
+        margin-bottom: $spacing-sm;
+      }
+
+      .form-control,
+      .form-select {
+        border-radius: 0.375rem;
+        border: 1px solid #ced4da;
+
+        &:focus {
+          border-color: $primary-color;
+          box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+      }
+
+      textarea.form-control {
+        resize: vertical;
+        min-height: 80px;
+      }
+    }
+
+    .error-message {
+      color: $danger-color;
+      font-size: 0.875rem;
+      margin-top: $spacing-xs;
+    }
+  }
+
+  .modal-footer {
+    padding: $spacing-lg;
+    border-top: 1px solid rgba(0, 0, 0, 0.125);
+
+    .btn {
+      border-radius: 0.375rem;
+      padding: $spacing-sm $spacing-md;
+
+      &.btn-primary {
+        background-color: $primary-color;
+        border-color: $primary-color;
+
+        &:hover:not(:disabled) {
+          background-color: darken($primary-color, 10%);
+          border-color: darken($primary-color, 10%);
+        }
+
+        &:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+// Boutons
+.btn {
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: all 0.15s ease-in-out;
+
+  &.btn-primary {
+    background-color: $primary-color;
+    border-color: $primary-color;
+
+    &:hover {
+      background-color: darken($primary-color, 10%);
+      border-color: darken($primary-color, 10%);
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .content-wrapper {
+    padding: $spacing-md;
+  }
+
+  .header-section {
+    .page-title {
+      font-size: 1.5rem;
+    }
+
+    .row {
+      text-align: center;
+
+      .col-md-6 {
+        margin-bottom: $spacing-md;
+      }
+    }
+  }
+
+  .table-responsive {
+    border-radius: 0.5rem;
+
+    .table {
+      font-size: 0.875rem;
+
+      th,
+      td {
+        padding: $spacing-sm;
+      }
+    }
+  }
+
+  .modal {
+    .modal-dialog {
+      margin: $spacing-md;
+
+      &.modal-lg {
+        max-width: calc(100% - #{$spacing-md * 2});
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .action-buttons {
+    flex-direction: column;
+
+    .btn {
+      width: 100%;
+      margin-bottom: $spacing-xs;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+tr {
+  color: #6c757d;
+}
